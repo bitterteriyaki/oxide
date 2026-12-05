@@ -18,10 +18,14 @@ Working today:
 - Configuration through `config.toml` and command-line flags, with one
   folder per server
 - Logging to stdout with a configurable level
+- Join handshake in offline mode (no account check): the server checks
+  the client's protocol version and username. Wrong versions get
+  `Outdated client!` or `Outdated server!`, and invalid names get
+  `Invalid username`
 
-Not there yet: joining. A client that tries to join is disconnected with
-the message `Joining is not supported yet`. Logging in, the world,
-gameplay and everything else are still to come.
+Not there yet: the world. A client that passes the checks is disconnected
+with `Joining is not supported yet`. Spawning, gameplay and everything
+else are still to come.
 
 ## 🚀 Running
 
@@ -100,8 +104,10 @@ pipe or a service log, or when `NO_COLOR` is set, it is plain text.
 
 - `crates/oxide-config`: `config.toml` format, defaults, validation and
   loading
-- `crates/oxide-protocol`: the 1.0 wire format (packet encoding), with no
-  dependencies
+- `crates/oxide-protocol`: the 1.0 wire format (packet encoding,
+  constants, username rule), with no dependencies
+- `crates/oxide-net`: reading packets from a connection (async, works on
+  any byte stream)
 - `crates/oxide`: the server binary (command line, logging, TCP
   listener, one task per connection)
 

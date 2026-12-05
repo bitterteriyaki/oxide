@@ -59,7 +59,7 @@ async fn hundred_simultaneous_pings() {
 #[tokio::test]
 async fn join_attempt_is_kicked() {
     let addr = start("An oxide server", 20).await;
-    let reply = exchange(addr, &[0x02]).await;
+    let reply = exchange(addr, &[0x01]).await;
 
     assert_eq!(reply, oxide_protocol::kick("Joining is not supported yet"));
 }

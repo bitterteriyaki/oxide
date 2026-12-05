@@ -11,10 +11,11 @@ license = "MIT"
 [workspace.dependencies]
 clap = { version = "4", features = ["derive"] }
 oxide-config = { path = "crates/oxide-config" }
+oxide-net = { path = "crates/oxide-net" }
 oxide-protocol = { path = "crates/oxide-protocol" }
 serde = { version = "1", features = ["derive"] }
 tempfile = "3"
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "time"] }
+tokio = "1"
 toml = "1"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", default-features = false, features = ["ansi", "fmt"] }
