@@ -1,0 +1,35 @@
+schema_version: "1.0"
+
+preset:
+  id: "oxide"
+  name: "oxide"
+  version: "1.1.0"
+  description: "oxide rules: no question caps, AskUserQuestion, English input"
+  author: "kyomi"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=1.2.0"
+
+provides:
+  templates:
+    - type: "command"
+      name: "speckit.clarify"
+      file: "commands/speckit.clarify.md"
+      description: "clarify without the 5-question cap, via AskUserQuestion"
+      strategy: "replace"
+
+    - type: "command"
+      name: "speckit.checklist"
+      file: "commands/speckit.checklist.md"
+      description: "checklist without the 3+2 question cap"
+      strategy: "replace"
+
+    - type: "command"
+      name: "speckit.specify"
+      file: "commands/speckit.specify.md"
+      description: "specify: no clarification cap, input shown in English"
+      strategy: "replace"
+
+tags:
+  - "project"

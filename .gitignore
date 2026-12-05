@@ -27,3 +27,7 @@ target
 
 # Dev scripts, not committed yet
 /scripts/
+
+# Local, machine-specific files
+/.claude/settings.local.json
+/testing-server/
