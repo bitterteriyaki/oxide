@@ -18,7 +18,8 @@ on the length of the reply text. It is covered in §1.
   confirmed** by any source we could reach.
 - **Decision**: design for the 100-character cap, since it is the
   strictest plausible value. Then check with a real 1.0 client in the
-  quickstart (scenario 6).
+  quickstart (scenario 6). The user ran that check on 2026-12-05: the
+  77-character worst case shows correctly in a real 1.0 client.
   - The MOTD is limited to 64 UTF-16 code units.
   - `online` is always `0` (1 character).
   - `max_players` is at most 2,147,483,647 (10 characters).

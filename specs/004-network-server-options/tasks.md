@@ -353,9 +353,9 @@ Task: "T005 --motd + serve(motd) in crates/oxide/src/main.rs"
      Testing` gave `Testing§0§20`, and the file was unchanged.
   5. `max_players = 50` gave `…§0§50`; `--max-players 100` gave
      `…§0§100`, and the file was unchanged.
-  6. **Open, for the user**: real 1.0 client at the limits. The server
-     side was checked: a 64-character MOTD with `max_players =
-     2147483647` produces a 77-character reply.
+  6. Server side: a 64-character MOTD with `max_players = 2147483647`
+     produces a 77-character reply. The user checked it with a real 1.0
+     client on 2026-12-05, and the entry showed correctly.
   7. All 10 invalid file examples exited with code 1 and an `ERROR`
      line, with empty stderr. `-5` and `"20"` show serde's
      `expected u32` (the snippet shows the `max_players` line). `--motd
