@@ -1,58 +1,120 @@
-# Oxide
+# 🦀 Oxide
 
 A Minecraft server written in Rust.
 
-Oxide currently speaks the **Minecraft 1.0** protocol (protocol version 22). The plan is to implement 1.0 completely, then move up through later versions one at a time.
+Oxide aims to be a fast Minecraft server that unmodified vanilla clients
+can join. It starts at **Minecraft 1.0** (protocol version 22) and moves
+up release by release until it reaches 26.3. Heavy work, starting with
+chunk generation, is meant to run on SIMD or the GPU. A CPU fallback gives
+identical results on machines without a GPU, and every optimization comes
+with a benchmark that proves it.
 
-## Status
+## 📊 Status
 
 Working today:
 
-- Server list ping with a live player count
-- Offline-mode login (no Mojang authentication)
-- A flat stone world of 7×7 chunks around spawn
-- Breaking and placing blocks, kept in memory while the server runs
-- Multiplayer: players see each other move, chat, the Tab list, join and leave messages, and block changes from everyone
+- Server-list ping: a 1.0 client lists the server as online, with the
+  configured message of the day and player limit (`0/20` by default)
+- Configuration through `config.toml` and command-line flags, with one
+  folder per server
+- Logging to stdout with a configurable level
 
-Not there yet: survival mechanics, inventories, saving the world, terrain generation, mobs, redstone and most other gameplay.
+Not there yet: joining. A client that tries to join is disconnected with
+the message `Joining is not supported yet`. Logging in, the world,
+gameplay and everything else are still to come.
 
-### Known issues
+## 🚀 Running
 
-- The client spawns one block too low, with its legs inside the floor. Jumping once fixes it.
-
-## Running
-
-Requires Rust 1.100 or later. With [mise](https://mise.jdx.dev), `mise install` sets up the toolchain from `mise.toml`.
+With [mise](https://mise.jdx.dev), `mise install` sets up the Rust
+toolchain from `mise.toml`.
 
 ```sh
-cargo run --release
+cargo run --release              # server folder: the current directory
+cargo run --release -- my-server # server folder: ./my-server
 ```
 
-Then connect with a Minecraft **1.0** client (create a 1.0 installation in the launcher) to `localhost`.
+By default the server listens on `0.0.0.0:25565`. Add `localhost` to the
+server list of a Minecraft **1.0** client (create a 1.0 installation in
+the launcher).
 
-## Configuration
+## ⚙️ Configuration
 
-On first start Oxide writes a `config.toml` in the directory it runs from:
+```text
+oxide [FOLDER] [--address <IP>] [--port <PORT>] [--motd <MOTD>]
+      [--max-players <N>] [--log-level <LEVEL>]
+```
+
+`FOLDER` is the server folder (default: the current directory). It is
+created if missing. On first start oxide writes `FOLDER/config.toml` with
+the defaults:
 
 ```toml
-# IP address to listen on. 0.0.0.0 accepts connections on every interface.
+# oxide server configuration
+
+[server]
+# description shown in the server list (up to 64 characters, no §)
+motd = "An oxide server"
+
+# maximum player count shown in the server list (1-2147483647)
+max_players = 20
+
+[network]
+# ip address to listen on
 address = "0.0.0.0"
 
-# TCP port to listen on.
+# tcp port to listen on (1-65535)
 port = 25565
+
+[logging]
+# minimum level of messages to print: error, warn, info, debug or trace
+level = "info"
 ```
 
-Missing keys fall back to these defaults. Unknown keys and invalid values stop the server with an error pointing at the line.
+Missing keys fall back to these defaults. Unknown keys and invalid values
+stop the server with an error pointing at the line. The MOTD may be up to
+64 characters and must not contain `§` or control characters; it and
+`max_players` are what the server list shows.
 
-## Development
+`--address`, `--port`, `--motd`, `--max-players` and `--log-level`
+override the file for one run, without changing it. Priority: flags,
+then `config.toml`, then defaults. Run `oxide --help` for usage.
+
+### 📝 Logging
+
+All output goes to stdout, one line per message:
+
+```text
+2026-12-04T15:04:05.121044Z  INFO listening on 0.0.0.0:25565
+2026-12-04T15:04:09.877012Z DEBUG conn{peer=127.0.0.1:51234}: ping answered
+```
+
+The timestamp is in UTC. `logging.level` (or `--log-level`) chooses the
+minimum level printed: `error`, `warn`, `info` (default), `debug` or
+`trace`. At `debug`, every client connection logs one line with its
+outcome. Errors are always printed.
+
+On a terminal the level is coloured. When the output goes to a file, a
+pipe or a service log, or when `NO_COLOR` is set, it is plain text.
+
+## 🗂️ Layout
+
+- `crates/oxide-config`: `config.toml` format, defaults, validation and
+  loading
+- `crates/oxide-protocol`: the 1.0 wire format (packet encoding), with no
+  dependencies
+- `crates/oxide`: the server binary (command line, logging, TCP
+  listener, one task per connection)
+
+## 🛠️ Development
 
 ```sh
 cargo test
-cargo clippy --all-targets
+cargo clippy --all-targets -- -D warnings
 ```
 
-The protocol reference used is the 1.0 revision of the [wiki.vg](https://wiki.vg) protocol documentation, now archived on the [Minecraft Wiki](https://minecraft.wiki).
+The specs for each feature (spec, plan, tasks) live in `specs/`, and the
+project's rules in `.specify/memory/constitution.md`.
 
-## License
+## 📄 License
 
 [MIT](LICENSE)
