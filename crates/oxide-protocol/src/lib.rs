@@ -8,6 +8,25 @@ pub const PROTOCOL_VERSION: i32 = 22;
 /// The longest username a vanilla client can have.
 pub const MAX_USERNAME_LEN: u16 = 16;
 
+/// The world facts a login acceptance tells the client.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LoginAccept {
+    /// The player's own entity id.
+    pub entity_id: i32,
+    /// The world seed.
+    pub seed: i64,
+    /// 0 = survival, 1 = creative.
+    pub game_mode: i32,
+    /// -1 = nether, 0 = overworld, 1 = end.
+    pub dimension: i8,
+    /// 0 = peaceful … 3 = hard.
+    pub difficulty: i8,
+    /// The world's build height.
+    pub world_height: u8,
+    /// The player limit, used by the client to lay out the player list.
+    pub max_players: u8,
+}
+
 /// Writes a string16: a big-endian `u16` count of UTF-16 code units,
 /// followed by the text encoded as UTF-16BE.
 fn write_string16(buf: &mut Vec<u8>, s: &str) {
@@ -32,6 +51,29 @@ pub fn kick(reason: &str) -> Vec<u8> {
 pub fn handshake_offline() -> Vec<u8> {
     let mut buf = vec![id::HANDSHAKE];
     write_string16(&mut buf, "-");
+
+    buf
+}
+
+/// Encodes the server's answer to an accepted login request.
+pub fn login_accept(accept: &LoginAccept) -> Vec<u8> {
+    let mut buf = vec![id::LOGIN];
+    buf.extend_from_slice(&accept.entity_id.to_be_bytes());
+    write_string16(&mut buf, ""); // unused in this direction
+    buf.extend_from_slice(&accept.seed.to_be_bytes());
+    buf.extend_from_slice(&accept.game_mode.to_be_bytes());
+    buf.extend_from_slice(&accept.dimension.to_be_bytes());
+    buf.extend_from_slice(&accept.difficulty.to_be_bytes());
+    buf.push(accept.world_height);
+    buf.push(accept.max_players);
+
+    buf
+}
+
+/// Encodes a keep-alive carrying `id`.
+pub fn keep_alive(id: i32) -> Vec<u8> {
+    let mut buf = vec![id::KEEP_ALIVE];
+    buf.extend_from_slice(&id.to_be_bytes());
 
     buf
 }
@@ -73,6 +115,39 @@ mod tests {
     #[test]
     fn handshake_offline_is_a_dash() {
         assert_eq!(handshake_offline(), [0x02, 0x00, 0x01, 0x00, 0x2D]);
+    }
+
+    #[test]
+    fn login_accept_matches_contract() {
+        let packet = login_accept(&LoginAccept {
+            entity_id: 1,
+            seed: 0,
+            game_mode: 0,
+            dimension: 0,
+            difficulty: 1,
+            world_height: 128,
+            max_players: 20,
+        });
+
+        #[rustfmt::skip]
+        let expected = [
+            0x01,                                           // packet id
+            0x00, 0x00, 0x00, 0x01,                         // entity id 1
+            0x00, 0x00,                                     // string16("")
+            0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // seed 0
+            0x00, 0x00, 0x00, 0x00,                         // survival
+            0x00,                                           // overworld
+            0x01,                                           // easy
+            0x80,                                           // height 128
+            0x14,                                           // max players 20
+        ];
+
+        assert_eq!(packet, expected);
+    }
+
+    #[test]
+    fn keep_alive_is_id_and_i32() {
+        assert_eq!(keep_alive(258), [0x00, 0x00, 0x00, 0x01, 0x02]);
     }
 
     #[test]

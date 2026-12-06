@@ -18,6 +18,22 @@ pub struct LoginRequest {
     pub username: Option<String>,
 }
 
+/// The longest disconnect reason accepted, in UTF-16 code units, as in
+/// vanilla; a longer one is malformed.
+pub const MAX_DISCONNECT_REASON_LEN: u16 = 100;
+
+/// A packet a client sends after its login was accepted.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum PlayPacket {
+    /// A keep-alive; its id has no meaning yet.
+    KeepAlive { id: i32 },
+    /// The client is leaving, with a reason such as `disconnect.quitting`.
+    Disconnect { reason: String },
+    /// Any other packet id; without a length prefix the stream cannot be
+    /// read past it.
+    Unknown(u8),
+}
+
 /// Reads a string16 username. Returns `None` when the length is 0 or longer
 /// than any valid username; the text is then read and thrown away instead
 /// of stored, so a hostile length never causes a large allocation.
@@ -38,6 +54,27 @@ pub async fn read_username<R: AsyncRead + Unpin>(reader: &mut R) -> io::Result<O
         return Ok(None);
     }
 
+    read_text(reader, len).await.map(Some)
+}
+
+/// Reads a string16 of at most `max` code units. A longer length is an
+/// `InvalidData` error, with nothing more read.
+pub async fn read_string16<R: AsyncRead + Unpin>(reader: &mut R, max: u16) -> io::Result<String> {
+    let len = reader.read_u16().await?;
+
+    if len > max {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            format!("string of {len} code units, longer than {max}"),
+        ));
+    }
+
+    read_text(reader, len).await
+}
+
+/// Reads `len` UTF-16BE code units and decodes them. Unpaired surrogates
+/// are an `InvalidData` error.
+async fn read_text<R: AsyncRead + Unpin>(reader: &mut R, len: u16) -> io::Result<String> {
     let mut bytes = vec![0u8; 2 * len as usize];
     reader.read_exact(&mut bytes).await?;
 
@@ -48,9 +85,7 @@ pub async fn read_username<R: AsyncRead + Unpin>(reader: &mut R) -> io::Result<O
         .map(|pair| u16::from_be_bytes(*pair))
         .collect();
 
-    String::from_utf16(&units)
-        .map(Some)
-        .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))
+    String::from_utf16(&units).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))
 }
 
 /// Reads a whole login request, packet id included. Any other packet id is
@@ -72,6 +107,22 @@ pub async fn read_login_request<R: AsyncRead + Unpin>(reader: &mut R) -> io::Res
     reader.read_exact(&mut [0u8; 16]).await?;
 
     Ok(LoginRequest { version, username })
+}
+
+/// Reads one packet of a client whose login was accepted, packet id
+/// included. An unknown id is returned as `Unknown`, with nothing more read.
+pub async fn read_play_packet<R: AsyncRead + Unpin>(reader: &mut R) -> io::Result<PlayPacket> {
+    let packet_id = reader.read_u8().await?;
+
+    match packet_id {
+        id::KEEP_ALIVE => Ok(PlayPacket::KeepAlive {
+            id: reader.read_i32().await?,
+        }),
+        id::KICK => Ok(PlayPacket::Disconnect {
+            reason: read_string16(reader, MAX_DISCONNECT_REASON_LEN).await?,
+        }),
+        other => Ok(PlayPacket::Unknown(other)),
+    }
 }
 
 #[cfg(test)]
@@ -158,6 +209,79 @@ mod tests {
     async fn other_packet_is_invalid_data() {
         let input = [0xFF];
         let err = read_login_request(&mut input.as_slice()).await.unwrap_err();
+
+        assert_eq!(err.kind(), io::ErrorKind::InvalidData);
+    }
+
+    #[tokio::test]
+    async fn keep_alive_is_read() {
+        let input = [0x00, 0x00, 0x00, 0x00, 0x07, 0xAB];
+        let mut reader = input.as_slice();
+
+        assert_eq!(
+            read_play_packet(&mut reader).await.unwrap(),
+            PlayPacket::KeepAlive { id: 7 }
+        );
+        assert_eq!(reader, [0xAB]);
+    }
+
+    #[tokio::test]
+    async fn other_id_is_unknown() {
+        let input = [0x03, 0xAB];
+        let mut reader = input.as_slice();
+
+        assert_eq!(
+            read_play_packet(&mut reader).await.unwrap(),
+            PlayPacket::Unknown(0x03)
+        );
+        assert_eq!(reader, [0xAB]);
+    }
+
+    #[tokio::test]
+    async fn truncated_keep_alive_is_an_error() {
+        let input = [0x00, 0x00, 0x00];
+
+        assert!(read_play_packet(&mut input.as_slice()).await.is_err());
+    }
+
+    #[tokio::test]
+    async fn disconnect_is_read() {
+        let mut input = vec![0xFF];
+        input.extend(string16("disconnect.quitting"));
+
+        assert_eq!(
+            read_play_packet(&mut input.as_slice()).await.unwrap(),
+            PlayPacket::Disconnect {
+                reason: "disconnect.quitting".into()
+            }
+        );
+    }
+
+    #[tokio::test]
+    async fn reason_of_100_units_is_read() {
+        let reason = "x".repeat(100);
+        let mut input = vec![0xFF];
+        input.extend(string16(&reason));
+
+        assert_eq!(
+            read_play_packet(&mut input.as_slice()).await.unwrap(),
+            PlayPacket::Disconnect { reason }
+        );
+    }
+
+    #[tokio::test]
+    async fn reason_of_101_units_is_invalid_data() {
+        let mut input = vec![0xFF];
+        input.extend(string16(&"x".repeat(101)));
+        let err = read_play_packet(&mut input.as_slice()).await.unwrap_err();
+
+        assert_eq!(err.kind(), io::ErrorKind::InvalidData);
+    }
+
+    #[tokio::test]
+    async fn string16_with_unpaired_surrogate_is_invalid_data() {
+        let input = [0x00, 0x01, 0xD8, 0x00];
+        let err = read_string16(&mut input.as_slice(), 100).await.unwrap_err();
 
         assert_eq!(err.kind(), io::ErrorKind::InvalidData);
     }

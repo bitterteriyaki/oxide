@@ -22,10 +22,12 @@ Working today:
   the client's protocol version and username. Wrong versions get
   `Outdated client!` or `Outdated server!`, and invalid names get
   `Invalid username`
+- Login: a client that passes the checks logs in and stays connected.
+  The server sends keep-alives and logs when the player joins and leaves
 
-Not there yet: the world. A client that passes the checks is disconnected
-with `Joining is not supported yet`. Spawning, gameplay and everything
-else are still to come.
+Not there yet: the world. A client that logs in waits on "Downloading
+terrain..." for good. Spawning, chunks, gameplay and everything else are
+still to come.
 
 ## 🚀 Running
 
@@ -93,10 +95,11 @@ All output goes to stdout, one line per message:
 2026-12-04T15:04:09.877012Z DEBUG conn{peer=127.0.0.1:51234}: oxide: ping answered
 ```
 
-The timestamp is in UTC, and each line names the module that wrote it. `logging.level` (or `--log-level`) chooses the
-minimum level printed: `error`, `warn`, `info` (default), `debug` or
-`trace`. At `debug`, every client connection logs one line with its
-outcome. Errors are always printed.
+The timestamp is in UTC, and each line names the module that wrote it.
+`logging.level` (or `--log-level`) chooses the minimum level printed:
+`error`, `warn`, `info` (default), `debug` or `trace`. At `debug`, every
+client connection logs one line with its outcome. Errors are always
+printed.
 
 On a terminal the level is coloured. When the output goes to a file, a
 pipe or a service log, or when `NO_COLOR` is set, it is plain text.
