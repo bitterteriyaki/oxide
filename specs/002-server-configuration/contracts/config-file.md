@@ -12,8 +12,8 @@ Parsing it MUST give the defaults (a unit test checks this).
 # oxide server configuration.
 
 [server]
-# IP address to listen on. 0.0.0.0 accepts connections on every interface.
-address = "0.0.0.0"
+# IP address to listen on. 127.0.0.1 accepts only local connections; 0.0.0.0 accepts them on every interface.
+address = "127.0.0.1"
 
 # TCP port to listen on (1-65535).
 port = 25565
@@ -32,7 +32,7 @@ for types, defaults and validation.
 
 ```toml
 [server]
-port = 25570          # address stays 0.0.0.0
+port = 25570          # address stays 127.0.0.1
 ```
 
 ## Invalid examples (startup stops, exit 1)

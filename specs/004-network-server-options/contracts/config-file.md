@@ -15,14 +15,14 @@ the template's current style: lower case and no final period.
 
 [server]
 # description shown in the server list (up to 64 characters, no §)
-motd = "An oxide server"
+motd = "an oxide server"
 
 # maximum player count shown in the server list (1-2147483647)
 max_players = 20
 
 [network]
 # ip address to listen on
-address = "0.0.0.0"
+address = "127.0.0.1"
 
 # tcp port to listen on (1-65535)
 port = 25565
@@ -53,7 +53,7 @@ max_players = 2147483647
 
 | File content | Why |
 |--------------|-----|
-| `[server]` + `address = "0.0.0.0"` | old key, now unknown (moved to `[network]`) |
+| `[server]` + `address = "127.0.0.1"` | old key, now unknown (moved to `[network]`) |
 | `[server]` + `port = 25565` | old key, now unknown (moved to `[network]`) |
 | `[server]` + `motd = "a§b"` | contains `§` |
 | `[server]` + `motd = "line\nbreak"` | control character |

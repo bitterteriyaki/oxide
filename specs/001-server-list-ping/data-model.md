@@ -7,11 +7,11 @@ time.
 
 | Field | Value | Notes |
 |-------|-------|-------|
-| motd | `An oxide server` | Must not contain `§` (it is the field separator). |
+| motd | `an oxide server` | Must not contain `§` (it is the field separator). |
 | online | `0` | Always 0; nobody can join in this version. |
 | max | `20` | |
 
-Encoded as the kick reason `An oxide server§0§20` (see
+Encoded as the kick reason `an oxide server§0§20` (see
 [contracts/protocol.md](contracts/protocol.md)).
 
 ## Connection lifecycle

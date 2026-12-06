@@ -54,7 +54,7 @@ it with a broken `config.toml`: one `ERROR` line on stdout, exit code 1.
 **Acceptance Scenarios**:
 
 1. **Given** default settings, **When** oxide starts, **Then** stdout
-   shows `… INFO listening on 0.0.0.0:25565`, where `…` is the timestamp.
+   shows `… INFO listening on 127.0.0.1:25565`, where `…` is the timestamp.
 2. **Given** an invalid `config.toml` or a port already in use, **When**
    oxide starts, **Then** stdout shows one `ERROR` line describing the
    problem (with the same details as today: file path, line and column,

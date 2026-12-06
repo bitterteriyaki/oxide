@@ -89,7 +89,7 @@ the client returns to a disconnect screen showing the message.
   server MUST reply with the message of the day, the current player count
   and the maximum player count, then close the connection.
 - **FR-003**: The message of the day MUST be a fixed text (default:
-  "An oxide server"), the current player count MUST be 0 and the maximum
+  "an oxide server"), the current player count MUST be 0 and the maximum
   player count MUST be 20.
 - **FR-004**: When a client tries to join, the server MUST disconnect it
   with a human-readable message stating that joining is not supported yet.

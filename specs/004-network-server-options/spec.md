@@ -34,7 +34,7 @@ changes.
 story builds on, and it breaks existing files, so it comes first.
 
 **Independent Test**: start oxide in an empty folder. The created
-`config.toml` has `[network]` with `address = "0.0.0.0"` and
+`config.toml` has `[network]` with `address = "127.0.0.1"` and
 `port = 25565`, and the server listens there. Set `network.port = 25570`
 and restart: it listens on 25570. A file with `address` or `port` under
 `[server]` stops startup with the unknown-key error.
@@ -60,7 +60,7 @@ and restart: it listens on 25570. A file with `address` or `port` under
 
 An operator names their server. They set `server.motd` in `config.toml`,
 and players see that text in the multiplayer server list instead of the
-built-in `An oxide server`.
+built-in `an oxide server`.
 
 **Why this priority**: the MOTD is the first thing players see. It is the
 most visible way to tell servers apart, and the main reason for the new
@@ -73,8 +73,8 @@ shows that text. A raw ping returns `Kyomi's test server§0§20`.
 **Acceptance Scenarios**:
 
 1. **Given** a folder without `config.toml`, **When** oxide starts,
-   **Then** the created file has `motd = "An oxide server"` under
-   `[server]`, and the server list shows `An oxide server` as before.
+   **Then** the created file has `motd = "an oxide server"` under
+   `[server]`, and the server list shows `an oxide server` as before.
 2. **Given** `server.motd = "Survival — season 2"`, **When** a client
    pings, **Then** the server list shows `Survival — season 2`.
 3. **Given** `--motd "Testing"`, **When** a client pings, **Then** the
@@ -95,7 +95,7 @@ the maximum, e.g. `0/50`.
 yet it only changes the displayed number.
 
 **Independent Test**: set `max_players = 50`, restart and ping. The list
-shows `0/50`, and a raw ping returns `An oxide server§0§50`.
+shows `0/50`, and a raw ping returns `an oxide server§0§50`.
 
 **Acceptance Scenarios**:
 
@@ -133,13 +133,13 @@ shows `0/50`, and a raw ping returns `An oxide server§0§50`.
 
 - **FR-001**: The listen address and port MUST be read from
   `network.address` and `network.port` in a `[network]` table, with the
-  same types, validation and defaults as before (`"0.0.0.0"` and `25565`).
+  same types, validation and defaults as before (`"127.0.0.1"` and `25565`).
 - **FR-002**: `server.address` and `server.port` MUST no longer be
   accepted. Like any other unknown key, they stop startup with the
   existing unknown-key error (file, position, key name).
 - **FR-003**: `config.toml` MUST support `server.motd`, a text value shown
   as the server's description in the server list. The default is
-  `"An oxide server"`.
+  `"an oxide server"`.
 - **FR-004**: The MOTD MUST be at most 64 characters (counted as UTF-16
   code units) and MUST NOT contain `§` or any control character
   (including line breaks and tabs). An empty MOTD is allowed.

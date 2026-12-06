@@ -58,7 +58,7 @@ async fn main() -> ExitCode {
     }
 }
 
-/// Sends every event to stdout as `<UTC timestamp> <LEVEL> <message>`,
+/// Sends every event to stdout as `<UTC timestamp> <LEVEL> <module>: <message>`,
 /// starting at `level`. The returned handle changes the level later, once
 /// the config is loaded. Colours are used only on a terminal, unless
 /// `NO_COLOR` is set (https://no-color.org).
@@ -69,7 +69,6 @@ fn init_logging(level: LevelFilter) -> LevelHandle {
     let (filter, handle) = reload::Layer::new(level);
     let output = tracing_subscriber::fmt::layer()
         .with_writer(io::stdout)
-        .with_target(false)
         .with_ansi(colors);
 
     tracing_subscriber::registry()
@@ -83,6 +82,7 @@ fn init_logging(level: LevelFilter) -> LevelHandle {
 async fn run(cli: Cli, level: LevelHandle) -> io::Result<()> {
     let mut config = oxide_config::load(&cli.folder)?;
     let final_level: LevelFilter = cli.log_level.unwrap_or(config.logging.level).into();
+
     level.reload(final_level).map_err(io::Error::other)?;
 
     if let Some(address) = cli.address {

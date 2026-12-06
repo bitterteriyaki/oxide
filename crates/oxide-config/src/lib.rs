@@ -46,7 +46,7 @@ impl Motd {
 
 impl Default for Motd {
     fn default() -> Self {
-        Self("An oxide server".into())
+        Self("an oxide server".into())
     }
 }
 
@@ -130,7 +130,7 @@ pub struct Network {
 impl Default for Network {
     fn default() -> Self {
         Self {
-            address: IpAddr::V4(Ipv4Addr::UNSPECIFIED),
+            address: IpAddr::V4(Ipv4Addr::LOCALHOST),
             port: NonZeroU16::new(25565).unwrap(),
         }
     }

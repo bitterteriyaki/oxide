@@ -9,7 +9,8 @@ There was nothing marked NEEDS CLARIFICATION. This records the decisions.
   `features = ["fmt"]`) for the output. The subscriber is
   `registry()` with:
   - a `reload::Layer<LevelFilter>` as the level filter (§2);
-  - `fmt::layer().with_writer(io::stdout).with_target(false)`.
+  - `fmt::layer().with_writer(io::stdout)`, with the target (the module
+    that emitted the event) left on.
 
   There is no `EnvFilter`, so `RUST_LOG` is ignored (spec assumption: no
   env var for the level).
@@ -29,7 +30,7 @@ There was nothing marked NEEDS CLARIFICATION. This records the decisions.
     uses.
   - Spans attach context to every event inside them. Each connection
     runs in an `info_span!("conn", %peer)`, so events print as
-    `conn{peer=127.0.0.1:51234}: ping answered` without formatting the
+    `conn{peer=127.0.0.1:51234}: oxide: ping answered` without formatting the
     peer by hand. Later features (login, players, chunks) get the same
     context for free.
   - The default `fmt` output already meets the spec:
@@ -41,6 +42,10 @@ There was nothing marked NEEDS CLARIFICATION. This records the decisions.
       call, so lines never interleave (FR-008);
     - write errors ignored, so a closed stdout does not stop the server
       (FR-009, checked by hand).
+  - The target says which module emitted a line. With the workspace
+    split into crates and handlers, that tells the reader where to look.
+    The first version hid it (`.with_target(false)`); it was turned on
+    on 2026-12-05 at the user's request.
 - **Alternatives considered**:
   - `log` and `env_logger` (the first implementation): smaller, and the
     level can change through a global atomic, but there are no spans, so

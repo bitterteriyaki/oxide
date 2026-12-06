@@ -4,11 +4,11 @@ use std::time::Duration;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 
-/// The status kick from contracts/protocol.md: `An oxide server§0§20`.
+/// The status kick from contracts/protocol.md: `an oxide server§0§20`.
 #[rustfmt::skip]
 const STATUS: [u8; 43] = [
     0xFF, 0x00, 0x14,
-    0x00, 0x41, 0x00, 0x6E, 0x00, 0x20, 0x00, 0x6F, 0x00, 0x78, 0x00, 0x69,
+    0x00, 0x61, 0x00, 0x6E, 0x00, 0x20, 0x00, 0x6F, 0x00, 0x78, 0x00, 0x69,
     0x00, 0x64, 0x00, 0x65, 0x00, 0x20, 0x00, 0x73, 0x00, 0x65, 0x00, 0x72,
     0x00, 0x76, 0x00, 0x65, 0x00, 0x72, 0x00, 0xA7, 0x00, 0x30, 0x00, 0xA7,
     0x00, 0x32, 0x00, 0x30,
@@ -37,7 +37,7 @@ async fn exchange(addr: SocketAddr, bytes: &[u8]) -> Vec<u8> {
 
 #[tokio::test]
 async fn ping_returns_status() {
-    let addr = start("An oxide server", 20).await;
+    let addr = start("an oxide server", 20).await;
     let reply = exchange(addr, &[0xFE]).await;
 
     assert_eq!(reply, STATUS);
@@ -45,7 +45,7 @@ async fn ping_returns_status() {
 
 #[tokio::test]
 async fn hundred_simultaneous_pings() {
-    let addr = start("An oxide server", 20).await;
+    let addr = start("an oxide server", 20).await;
 
     let tasks: Vec<_> = (0..100)
         .map(|_| tokio::spawn(exchange(addr, &[0xFE])))
@@ -58,7 +58,7 @@ async fn hundred_simultaneous_pings() {
 
 #[tokio::test]
 async fn join_attempt_is_kicked() {
-    let addr = start("An oxide server", 20).await;
+    let addr = start("an oxide server", 20).await;
     let reply = exchange(addr, &[0x01]).await;
 
     assert_eq!(reply, oxide_protocol::kick("Joining is not supported yet"));
@@ -66,7 +66,7 @@ async fn join_attempt_is_kicked() {
 
 #[tokio::test]
 async fn silent_client_is_dropped() {
-    let addr = start("An oxide server", 20).await;
+    let addr = start("an oxide server", 20).await;
     let mut silent = TcpStream::connect(addr).await.unwrap();
 
     assert_eq!(exchange(addr, &[0xFE]).await, STATUS);
@@ -88,8 +88,8 @@ async fn ping_uses_custom_motd() {
 
 #[tokio::test]
 async fn ping_uses_custom_max_players() {
-    let addr = start("An oxide server", 50).await;
+    let addr = start("an oxide server", 50).await;
     let reply = exchange(addr, &[0xFE]).await;
 
-    assert_eq!(reply, oxide_protocol::status("An oxide server", 0, 50));
+    assert_eq!(reply, oxide_protocol::status("an oxide server", 0, 50));
 }

@@ -4,7 +4,7 @@
 
 | Key | Type | Default | Validation |
 |-----|------|---------|------------|
-| `server.address` | IP address (IPv4 or IPv6) | `0.0.0.0` | Must parse as an IP address; hostnames are rejected. |
+| `server.address` | IP address (IPv4 or IPv6) | `127.0.0.1` | Must parse as an IP address; hostnames are rejected. |
 | `server.port` | integer | `25565` | 1–65535 (`0` and larger values are rejected). |
 
 Rules:
@@ -26,7 +26,7 @@ Rules:
 ## Effective settings
 
 ```text
-address = --address  ?? config.server.address  ?? 0.0.0.0
+address = --address  ?? config.server.address  ?? 127.0.0.1
 port    = --port     ?? config.server.port     ?? 25565
 ```
 

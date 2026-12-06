@@ -16,14 +16,14 @@ Unknown keys or tables in any table are an error.
 
 | Key | Type | Default | Validation |
 |-----|------|---------|------------|
-| `motd` | text | `"An oxide server"` | At most 64 characters counted as UTF-16 code units; must not contain `§` or any control character (line breaks, tabs, …); may be empty. |
+| `motd` | text | `"an oxide server"` | At most 64 characters counted as UTF-16 code units; must not contain `§` or any control character (line breaks, tabs, …); may be empty. |
 | `max_players` | integer | `20` | From 1 to 2147483647. |
 
 ### `[network]`
 
 | Key | Type | Default | Validation |
 |-----|------|---------|------------|
-| `address` | IP address | `"0.0.0.0"` | Must parse as an IP address; hostnames are rejected. (moved from `[server]`) |
+| `address` | IP address | `"127.0.0.1"` | Must parse as an IP address; hostnames are rejected. (moved from `[server]`) |
 | `port` | integer | `25565` | 1–65535. (moved from `[server]`) |
 
 ### Removed

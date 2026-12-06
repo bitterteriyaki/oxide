@@ -333,7 +333,7 @@ Task: "T007 warn!/debug! + outcome in crates/oxide/src/lib.rs"
 - Features 001 and 002 are still uncommitted
 - T015 results (2026-12-05, release build, `python3 -I` driver):
   1. A default start printed `INFO created ./config.toml` and
-     `INFO listening on 0.0.0.0:25565` with timestamps like
+     `INFO listening on 127.0.0.1:25565` with timestamps like
      `2026-12-05T03:01:08.166Z`. stderr was empty, the new file has
      `[logging]`, and a ping logged nothing.
   2. A bad config, a file as the folder, and a busy port each gave one

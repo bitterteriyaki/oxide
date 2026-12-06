@@ -45,5 +45,5 @@ back.
 6. **Load (SC-003)**: 100 scripted clients do the happy path at once and
    all get their kick within 2 seconds.
 7. **Unchanged (FR-010)**: a raw ping still returns
-   `An oxide server§0§20`; a first byte `0x01` still gets "Joining is not
+   `an oxide server§0§20`; a first byte `0x01` still gets "Joining is not
    supported yet".

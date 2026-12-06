@@ -27,10 +27,10 @@ The server reads exactly one byte, the packet id, and nothing after it.
 | reason | string16 |
 
 **Status kick**: reason = `<motd>§<online>§<max>` =
-`An oxide server§0§20` (20 code units).
+`an oxide server§0§20` (20 code units).
 
 ```text
-FF 00 14 00 41 00 6E 00 20 00 6F 00 78 00 69 00 64 00 65 00 20
+FF 00 14 00 61 00 6E 00 20 00 6F 00 78 00 69 00 64 00 65 00 20
 00 73 00 65 00 72 00 76 00 65 00 72 00 A7 00 30 00 A7 00 32 00 30
 ```
 

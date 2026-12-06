@@ -14,7 +14,7 @@ The default contents written on first start become (source of truth:
 
 [server]
 # ip address to listen on
-address = "0.0.0.0"
+address = "127.0.0.1"
 
 # tcp port to listen on (1-65535)
 port = 25565

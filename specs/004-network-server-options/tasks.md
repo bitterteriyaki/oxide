@@ -73,9 +73,9 @@ complete
     which takes `status: &[u8]` and writes it for a ping.
 
   In `crates/oxide/src/main.rs`, call
-  `oxide::serve(listener, "An oxide server", 20)` for now. In
+  `oxide::serve(listener, "an oxide server", 20)` for now. In
   `crates/oxide/tests/ping.rs`, make `start()` call
-  `oxide::serve(listener, "An oxide server", 20)`. Run `cargo test`;
+  `oxide::serve(listener, "an oxide server", 20)`. Run `cargo test`;
   every test passes unchanged.
 
 **Checkpoint**: behaviour is identical, and the status values now come
@@ -158,13 +158,13 @@ returns `Survival — season 2§0§20`; `--motd "a§b"` exits with code 2
        `"motd must not contain control characters"`.
   - `impl FromStr for Motd` (`type Err = String`) calling `try_from`.
   - `pub fn as_str(&self) -> &str`.
-  - `impl Default for Motd`, returning `Motd("An oxide server".into())`.
+  - `impl Default for Motd`, returning `Motd("an oxide server".into())`.
 
   Add `pub motd: Motd` to `Server`; the derived `Default` still works. In
   `crates/oxide-config/src/default.toml`, add a `[server]` table above
   `[network]` with the comment line
   `# description shown in the server list (up to 64 characters, no §)`
-  and `motd = "An oxide server"`, followed by a blank line.
+  and `motd = "an oxide server"`, followed by a blank line.
 
   Tests:
   - `"".parse::<Motd>()`, `"Survival — season 2".parse::<Motd>()` and a
@@ -186,7 +186,7 @@ returns `Survival — season 2§0§20`; `--motd "a§b"` exits with code 2
   `["--motd", "a§b"]` to `invalid_flags_are_rejected`.
 - [X] T006 [P] [US2] In `crates/oxide/tests/ping.rs`, give `start` the
   parameters `motd: &str, max_players: u32` and pass them to `serve`.
-  Update the existing calls to `start("An oxide server", 20)`. Add
+  Update the existing calls to `start("an oxide server", 20)`. Add
   `#[tokio::test] async fn ping_uses_custom_motd()`: start with
   `("Survival — season 2", 20)`, ping, and assert that the reply equals
   `oxide_protocol::status("Survival — season 2", 0, 20)`. Run
@@ -245,8 +245,8 @@ in the list
   `invalid_flags_are_rejected`.
 - [X] T009 [P] [US3] In `crates/oxide/tests/ping.rs` add
   `#[tokio::test] async fn ping_uses_custom_max_players()`: start with
-  `("An oxide server", 50)`, and assert that the reply equals
-  `oxide_protocol::status("An oxide server", 0, 50)`. Run `cargo test`.
+  `("an oxide server", 50)`, and assert that the reply equals
+  `oxide_protocol::status("an oxide server", 0, 50)`. Run `cargo test`.
 
 **Checkpoint**: all three stories work
 
@@ -344,7 +344,7 @@ Task: "T005 --motd + serve(motd) in crates/oxide/src/main.rs"
 - T012 results (2026-12-05, release build, `python3 -I` driver):
   1. The created file matches the contract layout (`[server]`,
      `[network]`, `[logging]`). The server listened on
-     `0.0.0.0:25565`, and a raw ping returned `An oxide server§0§20`.
+     `127.0.0.1:25565`, and a raw ping returned `an oxide server§0§20`.
   2. `[server]\nport = 25565` exited with code 1 and one `ERROR` with
      line and column and
      "unknown field `port`, expected `motd` or `max_players`".

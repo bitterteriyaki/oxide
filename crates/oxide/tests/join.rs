@@ -10,7 +10,7 @@ async fn start() -> SocketAddr {
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let addr = listener.local_addr().unwrap();
 
-    tokio::spawn(oxide::serve(listener, "An oxide server", 20));
+    tokio::spawn(oxide::serve(listener, "an oxide server", 20));
 
     addr
 }

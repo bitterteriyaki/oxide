@@ -36,8 +36,8 @@ self-documenting is the base of configuration. Without it no setting
 survives a restart.
 
 **Independent Test**: start oxide in an empty folder; check that
-`config.toml` appears with `server.address = "0.0.0.0"` and
-`server.port = 25565`, and that the server listens on `0.0.0.0:25565`.
+`config.toml` appears with `server.address = "127.0.0.1"` and
+`server.port = 25565`, and that the server listens on `127.0.0.1:25565`.
 Change the port in the file, restart, and check that the server listens
 on the new port.
 
@@ -45,12 +45,12 @@ on the new port.
 
 1. **Given** a folder without `config.toml`, **When** oxide starts there,
    **Then** `config.toml` is created with the default values and the
-   server listens on `0.0.0.0:25565`.
+   server listens on `127.0.0.1:25565`.
 2. **Given** a `config.toml` with `server.port = 25570`, **When** oxide
    starts, **Then** it listens on port 25570 and the file is not
    modified.
 3. **Given** a `config.toml` that sets only `server.port`, **When** oxide
-   starts, **Then** the address falls back to its default `0.0.0.0`.
+   starts, **Then** the address falls back to its default `127.0.0.1`.
 4. **Given** a `config.toml` with a syntax error, an invalid value (for
    example `server.port = 70000` or `server.address = "abc"`) or an
    unknown key, **When** oxide starts, **Then** it exits with an error
@@ -151,7 +151,7 @@ still says 25565.
 - **FR-005**: `config.toml` MUST support exactly these options, in a
   `[server]` table:
   - `server.address`: IP address to listen on (IPv4 or IPv6), default
-    `"0.0.0.0"`
+    `"127.0.0.1"`
   - `server.port`: TCP port to listen on, 1–65535, default `25565`
 - **FR-006**: Options missing from `config.toml` MUST fall back to their
   defaults; the server MUST NOT rewrite an existing file.

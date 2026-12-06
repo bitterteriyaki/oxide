@@ -9,8 +9,8 @@
 
 All server output moves from `println!` and `eprintln!` to `tracing`
 events. `tracing-subscriber`'s `fmt` layer writes them to stdout as
-`<UTC timestamp, µs> <LEVEL> <message>`, and each connection runs in a
-`conn{peer=…}` span.
+`<UTC timestamp, µs> <LEVEL> <target>: <message>`, and each connection
+runs in a `conn{peer=…}` span.
 
 `oxide-config` gets a `[logging]` table with `level` (a 5-value `Level`
 enum, default `info`), and the binary gets `--log-level`. The level is

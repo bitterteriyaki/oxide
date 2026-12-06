@@ -22,7 +22,7 @@ client being dropped, and many simultaneous pings.
 
 ```sh
 cargo run --release
-# expected: listening on 0.0.0.0:25565
+# expected: listening on 127.0.0.1:25565
 ```
 
 ## Scripted checks (second terminal)
@@ -48,12 +48,12 @@ cargo run --release
    from another terminal is still answered at the same time.
 
 4. Port in use: start a second instance. It exits with an error naming
-   `0.0.0.0:25565`.
+   `127.0.0.1:25565`.
 
 ## Manual checks with a 1.0 client
 
 1. In Multiplayer, add server `localhost`. The entry shows
-   `An oxide server` and `0/20` (SC-001, SC-002).
+   `an oxide server` and `0/20` (SC-001, SC-002).
 2. Refresh a few times. It shows the same entry each time.
 3. Click "Join Server". The disconnect screen shows
    `Joining is not supported yet` (SC-004).

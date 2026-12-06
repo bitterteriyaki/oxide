@@ -42,13 +42,15 @@ final level = --log-level ?? config.logging.level ?? info (after load)
 ## Log line
 
 ```text
-<timestamp> <LEVEL> <message>
-2026-12-04T15:04:05.123456Z  INFO listening on 0.0.0.0:25565
-2026-12-04T15:04:09.877012Z DEBUG conn{peer=127.0.0.1:51234}: ping answered
+<timestamp> <LEVEL> [<span>: ]<target>: <message>
+2026-12-04T15:04:05.123456Z  INFO oxide: listening on 127.0.0.1:25565
+2026-12-04T15:04:09.877012Z DEBUG conn{peer=127.0.0.1:51234}: oxide: ping answered
 ```
 
 The timestamp is UTC, ISO 8601, with microseconds and a trailing `Z`.
 The level is right-aligned to 5 characters, followed by one space. Events
 inside a connection are prefixed with the span, `conn{peer=<ip:port>}: `.
+Every line then names the emitting module (the `tracing` target), such
+as `oxide: ` or `oxide_config: `.
 On a terminal the level is coloured and the timestamp and span are
-dimmed, unless `NO_COLOR` is set. Anywhere else the line is plain text.
+dimmed (the target too), unless `NO_COLOR` is set. Anywhere else the line is plain text.

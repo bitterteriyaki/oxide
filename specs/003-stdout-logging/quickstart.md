@@ -24,7 +24,7 @@ Build with `cargo build --release`, and let `OXIDE` stand for
 
 1. **Default start (US1)**: run `$OXIDE` in an empty folder.
    - stdout shows two `INFO` lines, `created ./config.toml` and
-     `listening on 0.0.0.0:25565`.
+     `listening on 127.0.0.1:25565`.
    - stderr is empty.
    - The new file has the `[logging]` table from
      [contracts/config-and-cli.md](contracts/config-and-cli.md).
@@ -35,9 +35,9 @@ Build with `cargo build --release`, and let `OXIDE` stand for
 3. **Old config (US2)**: a file with only `[server]` starts at `info`,
    and the file is unchanged.
 4. **Debug from the file (US2)**: set `level = "debug"` and restart.
-   - A ping logs `DEBUG conn{peer=<peer>}: ping answered`.
-   - A `0x02` byte logs `DEBUG conn{peer=<peer>}: join refused`.
-   - A silent client logs `DEBUG conn{peer=<peer>}: dropped: timed out`
+   - A ping logs `DEBUG conn{peer=<peer>}: oxide: ping answered`.
+   - A `0x02` byte logs `DEBUG conn{peer=<peer>}: oxide: join refused`.
+   - A silent client logs `DEBUG conn{peer=<peer>}: oxide: dropped: timed out`
      after 5 s.
 5. **Quiet (US2)**: set `level = "warn"`. A normal start prints nothing.
 6. **Bad level (US2)**: `level = "loud"` gives an `ERROR` line naming

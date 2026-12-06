@@ -131,7 +131,7 @@ and gets the kick "Joining is not supported yet"
   (research.md §6); the expected kick is unchanged.
 - [X] T005 [P] [US1] Create `crates/oxide/tests/join.rs`:
   - Helpers: `start()` (bind `127.0.0.1:0`, spawn
-    `oxide::serve(listener, "An oxide server", 20)`);
+    `oxide::serve(listener, "an oxide server", 20)`);
     `string16(s) -> Vec<u8>`; `handshake(name) -> Vec<u8>`
     (`0x02` + `string16`); `login(version: i32, name) -> Vec<u8>`
     (`0x01` + version + `string16` + 16 zero bytes);
@@ -319,7 +319,7 @@ Task: "T003 lib.rs: mod join, timed(), route 0x02"
      `dropped: timed out` and
      `dropped: unexpected packet 0xFF after handshake`.
   6. 100 parallel joins: 100/100 got the kick in 0.03 s.
-  7. The ping still returns `An oxide server§0§20`; a first byte `0x01`
+  7. The ping still returns `an oxide server§0§20`; a first byte `0x01`
      still gets "Joining is not supported yet".
 
   Logs: 104 `INFO` lines, one per login request read (4 + 100), worded

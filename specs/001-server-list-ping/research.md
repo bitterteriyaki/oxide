@@ -64,7 +64,7 @@ CLARIFICATION, so this records the decisions.
 ## 6. Bind failure
 
 - **Decision**: `main` returns `std::io::Result<()>`. If the bind fails,
-  it prints `failed to bind 0.0.0.0:25565: <error>` and exits non-zero.
+  it prints `failed to bind 127.0.0.1:25565: <error>` and exits non-zero.
 - **Rationale**: this meets the "port in use" edge case without an error
   crate.
 

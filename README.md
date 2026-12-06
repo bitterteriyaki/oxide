@@ -37,9 +37,10 @@ cargo run --release              # server folder: the current directory
 cargo run --release -- my-server # server folder: ./my-server
 ```
 
-By default the server listens on `0.0.0.0:25565`. Add `localhost` to the
-server list of a Minecraft **1.0** client (create a 1.0 installation in
-the launcher).
+By default the server listens on `127.0.0.1:25565`, so only this machine
+can join. Add `localhost` to the server list of a Minecraft **1.0** client
+(create a 1.0 installation in the launcher). To accept players from other
+machines, use `--address 0.0.0.0` or set `address` in `config.toml`.
 
 ## ⚙️ Configuration
 
@@ -57,14 +58,14 @@ the defaults:
 
 [server]
 # description shown in the server list (up to 64 characters, no §)
-motd = "An oxide server"
+motd = "an oxide server"
 
 # maximum player count shown in the server list (1-2147483647)
 max_players = 20
 
 [network]
-# ip address to listen on
-address = "0.0.0.0"
+# ip address to listen on (0.0.0.0 for every interface)
+address = "127.0.0.1"
 
 # tcp port to listen on (1-65535)
 port = 25565
@@ -88,11 +89,11 @@ then `config.toml`, then defaults. Run `oxide --help` for usage.
 All output goes to stdout, one line per message:
 
 ```text
-2026-12-04T15:04:05.121044Z  INFO listening on 0.0.0.0:25565
-2026-12-04T15:04:09.877012Z DEBUG conn{peer=127.0.0.1:51234}: ping answered
+2026-12-04T15:04:05.121044Z  INFO oxide: listening on 127.0.0.1:25565
+2026-12-04T15:04:09.877012Z DEBUG conn{peer=127.0.0.1:51234}: oxide: ping answered
 ```
 
-The timestamp is in UTC. `logging.level` (or `--log-level`) chooses the
+The timestamp is in UTC, and each line names the module that wrote it. `logging.level` (or `--log-level`) chooses the
 minimum level printed: `error`, `warn`, `info` (default), `debug` or
 `trace`. At `debug`, every client connection logs one line with its
 outcome. Errors are always printed.

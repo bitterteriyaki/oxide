@@ -27,8 +27,8 @@ UTF-16BE.
 
 1. **New layout (US1)**: run `$OXIDE` in an empty folder.
    - The created file matches the contract's default contents.
-   - The server listens on `0.0.0.0:25565`.
-   - A raw ping returns `An oxide server§0§20`.
+   - The server listens on `127.0.0.1:25565`.
+   - A raw ping returns `an oxide server§0§20`.
 2. **Old file (US1)**: write `[server]\nport = 25565`. The server exits
    with code 1 and an `ERROR` line naming `config.toml`, the line, and
    the unknown field `port`.

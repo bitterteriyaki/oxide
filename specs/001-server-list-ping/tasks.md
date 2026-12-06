@@ -100,9 +100,9 @@ complete
   FR-006)
 - [X] T006 In `crates/oxide/src/main.rs` replace the stub with
   `#[tokio::main] async fn main() -> std::io::Result<()>`: bind
-  `TcpListener` to `"0.0.0.0:25565"`; on failure `eprintln!("failed to
-  bind 0.0.0.0:25565: {e}")` and return the error (non-zero exit); on
-  success `println!("listening on 0.0.0.0:25565")`, then
+  `TcpListener` to `"127.0.0.1:25565"`; on failure `eprintln!("failed to
+  bind 127.0.0.1:25565: {e}")` and return the error (non-zero exit); on
+  success `println!("listening on 127.0.0.1:25565")`, then
   `oxide::serve(listener).await` (FR-001, FR-007, research.md §6)
 
 **Checkpoint**: `cargo run` listens on 25565, and connections close after
@@ -112,7 +112,7 @@ the first byte or 5 s
 
 ## Phase 3: User Story 1 - See the server in the list (Priority: P1) 🎯 MVP
 
-**Goal**: a 1.0 client's server list shows `An oxide server` and `0/20`
+**Goal**: a 1.0 client's server list shows `an oxide server` and `0/20`
 
 **Independent Test**: `printf '\xfe' | nc -q1 localhost 25565 | xxd`
 prints the status bytes from contracts/protocol.md; a 1.0 client lists
@@ -126,7 +126,7 @@ the server with that MOTD and `0/20`
   address. Add `#[tokio::test] async fn ping_returns_status()`: connect,
   write `[0xFE]`, `read_to_end`, and assert the bytes equal the status
   kick in contracts/protocol.md (`FF 00 14` then UTF-16BE
-  `An oxide server§0§20`). Add `async fn hundred_simultaneous_pings()`:
+  `an oxide server§0§20`). Add `async fn hundred_simultaneous_pings()`:
   spawn 100 tasks doing the same, join them all and assert every reply is
   correct (SC-003)
 
@@ -137,10 +137,10 @@ the server with that MOTD and `0/20`
   returns `kick(&format!("{motd}§{online}§{max}"))` (data-model.md: motd
   "Must not contain `§` (it is the field separator)"; add a
   `debug_assert!(!motd.contains('§'))`). Add a unit test asserting
-  `status("An oxide server", 0, 20)` equals the exact 43 bytes in
+  `status("an oxide server", 0, 20)` equals the exact 43 bytes in
   contracts/protocol.md
 - [X] T009 [US1] In `crates/oxide/src/lib.rs` add the constants
-  `const MOTD: &str = "An oxide server";`, `const ONLINE: u32 = 0;` and
+  `const MOTD: &str = "an oxide server";`, `const ONLINE: u32 = 0;` and
   `const MAX_PLAYERS: u32 = 20;` (FR-003). In `handle`, when the first
   byte is `oxide_protocol::SERVER_LIST_PING`,
   `write_all(&status(MOTD, ONLINE, MAX_PLAYERS))` and return `Ok(())`
@@ -276,8 +276,8 @@ Task: "T009 dispatch 0xFE to status() in crates/oxide/src/lib.rs"
 - Stop at any checkpoint to validate on its own
 - T015 results (2026-12-04, release build, Python sockets since `nc` is
   not installed): ping returned the 43 status bytes
-  (`An oxide server§0§20`); `0x02` returned the kick
+  (`an oxide server§0§20`); `0x02` returned the kick
   `Joining is not supported yet`; a silent client was closed after 5.0 s
   while a concurrent ping was answered; a second instance exited with
-  `failed to bind 0.0.0.0:25565: Address already in use` (exit 1). The
+  `failed to bind 127.0.0.1:25565: Address already in use` (exit 1). The
   manual 1.0-client checks are still open

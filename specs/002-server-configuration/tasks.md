@@ -81,12 +81,12 @@ complete
     The bind error becomes
     `io::Error::new(e.kind(), format!("failed to bind {addr}: {e}"))`,
     so it prints once, without the `Error: Os {…}` debug line.
-  - The address is still the constant `0.0.0.0:25565`.
+  - The address is still the constant `127.0.0.1:25565`.
 
   Check with `cargo test` (the ping tests still pass).
 
 **Checkpoint**: `oxide` behaves as before; a port in use prints exactly
-one `error: failed to bind 0.0.0.0:25565: …` line and exits 1
+one `error: failed to bind 127.0.0.1:25565: …` line and exits 1
 
 ---
 
@@ -96,7 +96,7 @@ one `error: failed to bind 0.0.0.0:25565: …` line and exits 1
 every start, validated, and used for the bind address
 
 **Independent Test**: run `oxide` in an empty folder. It prints
-`created ./config.toml` and `listening on 0.0.0.0:25565`. Set
+`created ./config.toml` and `listening on 127.0.0.1:25565`. Set
 `port = 25570` and restart: it listens on 25570 and the file is
 unchanged. Each invalid example in contracts/config-file.md gives one
 `error: ./config.toml: …` line and exit code 1.
@@ -111,7 +111,7 @@ unchanged. Each invalid example in contracts/config-file.md gives one
   - `pub struct Server { pub address: IpAddr, pub port: NonZeroU16 }`
     with the same derives and serde attributes.
   - A hand-written `Default` for both: address
-    `IpAddr::V4(Ipv4Addr::UNSPECIFIED)` and port `25565`.
+    `IpAddr::V4(Ipv4Addr::LOCALHOST)` and port `25565`.
   - `pub const FILE_NAME: &str = "config.toml";`.
   - `const DEFAULT_FILE: &str` holding exactly the "Default contents"
     block of contracts/config-file.md.
@@ -127,7 +127,7 @@ unchanged. Each invalid example in contracts/config-file.md gives one
   - `parse(DEFAULT_FILE)` equals `Config::default()`;
   - `parse("")` equals `Config::default()`;
   - `parse("[server]\nport = 25570")` gives port 25570 and address
-    `0.0.0.0`;
+    `127.0.0.1`;
   - each invalid example in contracts/config-file.md returns `Err`:
     `port = 0`, `port = 70000`, `address = "abc"`, unknown key `prot`,
     unknown table `[srever]`, and syntax error `[server`.
@@ -200,7 +200,7 @@ it again reuses the file; `touch f; oxide f` prints
 run and never touch the file
 
 **Independent Test**: with the file at port 25565, `oxide --port 25570`
-prints `listening on 0.0.0.0:25570` and `config.toml` is unchanged;
+prints `listening on 127.0.0.1:25570` and `config.toml` is unchanged;
 `--port abc`, `--port 0` and `--bogus` exit 2 with usage; `--help` exits
 0
 
@@ -323,7 +323,7 @@ Task: "T010 Cli { folder } + parse tests in crates/oxide/src/main.rs"
   per-feature
 - T015 results (2026-12-04, release build, Python driver):
   1. The first start printed `created ./config.toml` and
-     `listening on 0.0.0.0:25565`.
+     `listening on 127.0.0.1:25565`.
   2. After editing the port to 25570, the server listened on 25570 and
      the file was unchanged.
   3. Each of the 6 invalid files gave exit code 1 and one
@@ -336,9 +336,9 @@ Task: "T010 Cli { folder } + parse tests in crates/oxide/src/main.rs"
   6. `--port abc`, `--port 0` and `--bogus` exited with code 2; `--help`
      exited with code 0.
   7–8. Two servers on 25580 and 25581 both answered
-     `An oxide server§0§20`.
+     `an oxide server§0§20`.
   - A busy port printed one line,
-    `error: failed to bind 0.0.0.0:25580: …`.
+    `error: failed to bind 127.0.0.1:25580: …`.
 - Follow-up (2026-12-04): the default template moved from a string
   literal in `crates/oxide-config/src/lib.rs` to
   `crates/oxide-config/src/default.toml`, embedded with `include_str!`

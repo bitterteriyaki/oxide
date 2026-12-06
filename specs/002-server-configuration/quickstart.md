@@ -23,10 +23,10 @@ Build once with `cargo build --release`, and let `OXIDE` stand for
 `target/release/oxide`. Work in a scratch directory.
 
 1. **First start (US1)**: run `$OXIDE` in an empty folder.
-   - It prints `created ./config.toml` and `listening on 0.0.0.0:25565`.
+   - It prints `created ./config.toml` and `listening on 127.0.0.1:25565`.
    - The file matches the default contents in the contract.
 2. **Edit and restart (US1)**: set `port = 25570` and restart. It prints
-   `listening on 0.0.0.0:25570`. The file is unchanged byte for byte.
+   `listening on 127.0.0.1:25570`. The file is unchanged byte for byte.
 3. **Bad file (US1)**: try each invalid example from the contract.
    - Each one prints one `error: ./config.toml: …` with line and column.
    - The exit code is 1.
@@ -37,7 +37,7 @@ Build once with `cargo build --release`, and let `OXIDE` stand for
    - `touch f; $OXIDE f` gives `error: server folder f: …` and exit
      code 1.
 5. **Flags (US3)**:
-   - `$OXIDE --port 25571` prints `listening on 0.0.0.0:25571`, and
+   - `$OXIDE --port 25571` prints `listening on 127.0.0.1:25571`, and
      `config.toml` is unchanged.
    - `$OXIDE --address 127.0.0.1` uses the port from the file.
    - In a new folder, `$OXIDE new --port 25572` creates a file with
@@ -47,4 +47,4 @@ Build once with `cargo build --release`, and let `OXIDE` stand for
 7. **Side by side (SC-005)**: `$OXIDE s1 --port 25580` and
    `$OXIDE s2 --port 25581` run together, and both answer a ping.
 8. **Ping unchanged (FR-011)**: on the chosen port, the 001 ping check
-   still returns `An oxide server§0§20`.
+   still returns `an oxide server§0§20`.

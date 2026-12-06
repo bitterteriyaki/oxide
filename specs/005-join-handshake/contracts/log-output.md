@@ -3,7 +3,10 @@
 Format and levels are those of feature 003
 ([log-output.md](../../003-stdout-logging/contracts/log-output.md)).
 Every line below is inside the connection's span, shown as
-`conn{peer=<ip:port>}: `.
+`conn{peer=<ip:port>}: `, followed by the emitting module: lines from
+the join checks have the target `oxide::handler::join`, and the
+`dropped: …` and outcome lines have `oxide`. The tables omit both
+prefixes.
 
 ## `INFO`: one per login request read
 
@@ -31,5 +34,5 @@ characters cannot forge log lines.
 ## Example (default level `info`)
 
 ```text
-2026-12-05T18:00:01.120344Z  INFO conn{peer=127.0.0.1:51234}: Steve tried to join: joining is not supported yet
+2026-12-05T18:00:01.120344Z  INFO conn{peer=127.0.0.1:51234}: oxide::handler::join: Steve tried to join: joining is not supported yet
 ```

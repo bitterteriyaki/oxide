@@ -9,7 +9,7 @@
 ## Summary
 
 Restart oxide from scratch with a server that does one thing: answer the
-Minecraft 1.0 server-list ping with a fixed status (`An oxide server`,
+Minecraft 1.0 server-list ping with a fixed status (`an oxide server`,
 `0/20`). Any other first byte, such as a join attempt, gets a kick packet
 with a "joining is not supported yet" message. In both cases the
 connection is then closed.
@@ -94,7 +94,7 @@ crates/
     ├── Cargo.toml       # depends on oxide-protocol, tokio
     ├── src/
     │   ├── lib.rs       # serve(listener): accept loop + per-connection task
-    │   └── main.rs      # bind 0.0.0.0:25565, print the address, serve()
+    │   └── main.rs      # bind 127.0.0.1:25565, print the address, serve()
     └── tests/
         └── ping.rs      # integration: ping, join attempt, silent client
 README.md                # what works, how to run
